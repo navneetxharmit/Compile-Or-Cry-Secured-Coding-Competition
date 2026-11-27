@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="X-XSS-Protection" content="1; mode=block">
+<meta name="referrer" content="no-referrer">
+<title>Compile or Cry &mdash; Competitive Programming Championship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="notification" class="notification"></div>
+
+<nav>
+  <a href="#" class="nav-brand" id="navBrand">
+    &lt;<span>COMPILE</span> OR CRY/&gt;
+  </a>
+  <ul id="navLinks" class="nav-links"></ul>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page">
+  <div class="hero">
+    <p class="hero-tag">// Annual Programming Championship</p>
+    <h1>Compile<br><span style="font-size:0.55em;color:var(--accent3)">or Cry</span></h1>
+    <p>30 problems. Infinite glory. Prove your algorithmic mastery.</p>
+    <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(0,255,255,0.07);border:1px solid rgba(0,255,255,0.2);border-radius:4px;padding:8px 20px;margin-top:10px;font-family:var(--font-mono);font-size:0.8rem;letter-spacing:2px;color:var(--accent)">
+      &#9201; &nbsp;DURATION: <strong style="color:#fff">2 HOURS</strong> &nbsp;|&nbsp; &#128274; Once you logout during the competition, you cannot re-login.
+    </div>
+    <div class="status-bar">
+      <span id="homeStatusDot" class="status-dot"></span>
+      <span id="homeStatusText" style="letter-spacing:2px">CHECKING STATUS</span>
+    </div>
+    <br>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="navigateTo('register')">Register Now</button>
+      <button class="btn btn-ghost" onclick="navigateTo('leaderboard')">View Leaderboard</button>
+    </div>
+  </div>
+  <div class="container" style="padding-bottom:60px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:60px">
+      <div class="card">
+        <div style="font-family:var(--font-mono);color:var(--easy);font-size:1.5rem;margin-bottom:12px">10</div>
+        <h3 style="font-size:1.1rem;letter-spacing:2px;margin-bottom:8px">EASY</h3>
+        <p style="color:var(--text2);font-size:0.9rem">10 points each. Fundamentals, arrays, strings, basic algorithms.</p>
+      </div>
+      <div class="card" style="--accent:var(--medium)">
+        <div style="font-family:var(--font-mono);color:var(--medium);font-size:1.5rem;margin-bottom:12px">10</div>
+        <h3 style="font-size:1.1rem;letter-spacing:2px;margin-bottom:8px">MEDIUM</h3>
+        <p style="color:var(--text2);font-size:0.9rem">25 points each. Dynamic programming, trees, graphs, sorting.</p>
+      </div>
+      <div class="card" style="--accent:var(--hard)">
+        <div style="font-family:var(--font-mono);color:var(--hard);font-size:1.5rem;margin-bottom:12px">10</div>
+        <h3 style="font-size:1.1rem;letter-spacing:2px;margin-bottom:8px">ULTRA HARD</h3>
+        <p style="color:var(--text2);font-size:0.9rem">100 points each. Advanced algorithms, regex, alien dictionaries.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER PAGE -->
+<div id="page-register" class="page">
+  <div class="container" style="max-width:480px;padding-top:60px;padding-bottom:60px">
+    <div class="section-header">
+      <h2 class="section-title"><span>//</span> Register</h2>
+    </div>
+    <div class="card">
+      <form id="regForm" autocomplete="off">
+        <div class="form-group">
+          <label for="regFullName">Full Name</label>
+          <input type="text" id="regFullName" name="regFullName" placeholder="Your real name" required minlength="2" maxlength="60">
+        </div>
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" name="regUsername" placeholder="alphanumeric, 3-20 chars" required minlength="3" maxlength="20" pattern="[a-zA-Z0-9]+">
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" name="regEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" name="regPassword" placeholder="8+ chars, 1 uppercase, 1 number" required minlength="8">
+        </div>
+        <div id="regError" class="error-msg"></div>
+        <div id="regSuccess" class="success-msg"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px">Register</button>
+        <div id="postRegLoginBtn" style="display:none;margin-top:14px">
+          <button class="btn btn-success" style="width:100%;justify-content:center" onclick="navigateTo('login');return false;">&rarr; Login to Play</button>
+        </div>
+      </form>
+      <p style="text-align:center;margin-top:16px;font-size:0.85rem;color:var(--text3)">Already registered? <a href="#" onclick="navigateTo('login');return false" style="color:var(--accent)">Login</a></p>
+    </div>
+    <div class="alert alert-info" style="margin-top:16px">Registration requires admin approval before you can login.</div>
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="page-login" class="page">
+  <div class="container" style="max-width:480px;padding-top:60px;padding-bottom:60px">
+    <div id="loginPanelUser">
+      <div class="section-header"><h2 class="section-title"><span>//</span> Login</h2></div>
+      <div class="card">
+        <form id="loginForm" autocomplete="off">
+          <div class="form-group">
+            <label for="loginUsername">Username or Email</label>
+            <input type="text" id="loginUsername" name="loginUsername" placeholder="Username or email" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" name="loginPassword" placeholder="Password" required>
+          </div>
+          <div id="loginError" class="error-msg"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px">Login</button>
+        </form>
+        <p style="text-align:center;margin-top:16px;font-size:0.85rem;color:var(--text3)">New here? <a href="#" onclick="navigateTo('register');return false" style="color:var(--accent)">Register</a></p>
+      </div>
+    </div>
+
+    <div id="loginPanelAdmin" style="display:none">
+      <div class="section-header"><h2 class="section-title"><span>//</span> Admin Login</h2></div>
+      <div class="card">
+        <form id="adminLoginForm" autocomplete="off">
+          <div class="form-group">
+            <label for="adminUser">Admin Username</label>
+            <input type="text" id="adminUser" name="adminUser" placeholder="admin" required>
+          </div>
+          <div class="form-group">
+            <label for="adminPass">Password</label>
+            <input type="password" id="adminPass" name="adminPass" placeholder="Admin password" required>
+          </div>
+          <div id="adminLoginError" class="error-msg"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px">Admin Login</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEADERBOARD PAGE -->
+<div id="page-leaderboard" class="page">
+  <div class="container" style="padding-top:40px;padding-bottom:60px">
+    <div class="section-header">
+      <h2 class="section-title"><span>//</span> Leaderboard</h2>
+      <button class="btn btn-ghost btn-sm" onclick="loadLeaderboard()">Refresh</button>
+    </div>
+    <div id="lbTableWrap"><div class="loading">Loading Leaderboard</div></div>
+  </div>
+</div>
+
+<!-- PROBLEMS PAGE -->
+<div id="page-questions" class="page">
+  <div class="container" style="padding-top:40px;padding-bottom:60px">
+    <div class="section-header">
+      <h2 class="section-title"><span>//</span> Problems</h2>
+      <div style="display:flex;align-items:center;gap:12px">
+        <select id="diffFilter" style="width:auto;font-size:0.8rem;padding:6px 12px">
+          <option value="all">All Difficulties</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Ultra Hard</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" onclick="loadQuestions()">Refresh</button>
+      </div>
+    </div>
+    <div id="questionsStats" class="stats-row"></div>
+    <div id="questionsWrap"><div class="loading">Loading Problems</div></div>
+  </div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div id="page-profile" class="page">
+  <div class="container" style="padding-top:40px;padding-bottom:60px">
+    <div id="profileWrap"><div class="loading">Loading Profile</div></div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL PAGE -->
+<div id="page-admin" class="page">
+  <div class="container" style="padding-top:40px;padding-bottom:60px">
+    <div class="section-header">
+      <h2 class="section-title"><span>//</span> Admin Panel</h2>
+      <span id="adminLiveTag" style="font-family:var(--font-mono);font-size:0.7rem;color:var(--accent2);letter-spacing:2px">&#9679; LIVE</span>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="tabs" style="margin-bottom:28px">
+      <button class="tab active" id="atab-control"  onclick="switchAdminTab('control')">Control</button>
+      <button class="tab" id="atab-users"    onclick="switchAdminTab('users')">Users</button>
+      <button class="tab" id="atab-cheats"   onclick="switchAdminTab('cheats')">&#9888; Cheats</button>
+      <button class="tab" id="atab-logs"     onclick="switchAdminTab('logs')">Logs</button>
+      <button class="tab" id="atab-security" onclick="switchAdminTab('security')">Security</button>
+    </div>
+
+    <!-- Tab: Control -->
+    <div id="apanel-control">
+      <h3 class="admin-section-title">COMPETITION CONTROL</h3>
+      <div id="adminCompWrap"><div class="loading">Loading</div></div>
+      <h3 class="admin-section-title" style="margin-top:32px;color:var(--accent2)">ACTIVE SESSIONS</h3>
+      <div id="adminSessionsWrap"><div class="loading">Loading</div></div>
+    </div>
+
+    <!-- Tab: Users -->
+    <div id="apanel-users" style="display:none">
+      <div class="admin-grid">
+        <div>
+          <h3 class="admin-section-title" style="color:var(--accent4)">PENDING APPROVAL</h3>
+          <div id="adminPendingWrap"><div class="loading">Loading</div></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:12px" onclick="loadAdminPending()">Refresh</button>
+        </div>
+        <div>
+          <h3 class="admin-section-title" style="color:var(--accent2)">APPROVED PARTICIPANTS</h3>
+          <div id="adminApprovedWrap"><div class="loading">Loading</div></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:12px" onclick="loadAdminApproved()">Refresh</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Cheats -->
+    <div id="apanel-cheats" style="display:none">
+      <h3 class="admin-section-title" style="color:var(--accent3)">&#9888; CHEAT ALERTS</h3>
+      <div id="cheatAlertsWrap"><div class="empty-state" style="padding:20px">No cheat alerts yet.</div></div>
+    </div>
+
+    <!-- Tab: Logs -->
+    <div id="apanel-logs" style="display:none">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
+        <h3 class="admin-section-title" style="margin:0">SYSTEM LOGS</h3>
+        <select id="logTypeFilter" style="width:auto;font-size:0.78rem;padding:5px 10px" onchange="loadAdminLogs()">
+          <option value="ALL">All Events</option>
+          <option value="AUTH">Auth (Login/Logout)</option>
+          <option value="SUBMISSION">Submissions</option>
+          <option value="CHEAT">Cheat Events</option>
+          <option value="ADMIN">Admin Actions</option>
+          <option value="SECURITY">Security</option>
+          <option value="DDOS">DDoS</option>
+          <option value="SYSTEM">System</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" onclick="loadAdminLogs()">&#8635; Refresh</button>
+        <button class="btn btn-danger btn-sm" onclick="clearLogs()">Clear Logs</button>
+      </div>
+      <div id="adminLogsWrap"><div class="loading">Loading logs</div></div>
+    </div>
+
+    <!-- Tab: Security -->
+    <div id="apanel-security" style="display:none">
+      <div class="admin-grid">
+        <div>
+          <h3 class="admin-section-title" style="color:var(--accent3)">DDoS SUSPECTS</h3>
+          <div id="ddosSuspectsWrap"><div class="loading">Loading</div></div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:12px" onclick="loadDDoSSuspects()">Refresh</button>
+        </div>
+        <div>
+          <h3 class="admin-section-title" style="color:var(--accent3)">BANNED IPs</h3>
+          <div id="bannedIPsWrap"><div class="loading">Loading</div></div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <input type="text" id="banIPInput" placeholder="IP address" style="width:140px;font-size:0.8rem;padding:6px 10px">
+            <input type="text" id="banReasonInput" placeholder="Reason" style="flex:1;min-width:100px;font-size:0.8rem;padding:6px 10px">
+            <button class="btn btn-danger btn-sm" onclick="doBanIP()">Ban IP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Results Download Modal -->
+<div id="resultsModal" class="modal-overlay">
+  <div class="modal" style="max-width:760px">
+    <button class="modal-close" onclick="closeModal('resultsModal')">&#10005;</button>
+    <h2 style="font-family:var(--font-mono);color:var(--accent);letter-spacing:3px;margin-bottom:8px;font-size:1.1rem">&#127942; COMPETITION ENDED &mdash; RESULTS READY</h2>
+    <p style="color:var(--text2);font-size:0.85rem;margin-bottom:20px">Download the complete leaderboard with all participant details.</p>
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="downloadResultsCSV()">&#11015; Download CSV</button>
+      <button class="btn btn-ghost btn-sm" onclick="downloadResultsJSON()">&#11015; Download JSON</button>
+      <button class="btn btn-ghost btn-sm" onclick="loadResultsPreview()">Preview Table</button>
+    </div>
+    <div id="resultsPreviewWrap" style="max-height:340px;overflow-y:auto"></div>
+  </div>
+</div>
+
+<!-- Competition Paused overlay for participants -->
+<div id="compPausedOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:99997;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
+  <div style="background:#0a1520;border:2px solid var(--accent4);border-radius:10px;padding:40px 52px;text-align:center;max-width:500px;box-shadow:0 0 80px rgba(255,170,0,0.3);animation:pausePulse 2s ease-in-out infinite;">
+    <div style="font-size:3rem;margin-bottom:16px">&#9646;&#9646;</div>
+    <h2 style="font-family:var(--font-mono);color:var(--accent4);letter-spacing:4px;margin-bottom:12px;font-size:1.2rem">COMPETITION PAUSED</h2>
+    <p style="color:var(--text2);font-size:0.95rem;line-height:1.7">The admin has temporarily paused the competition.<br>Submissions are <strong style="color:var(--accent3)">not accepted</strong> right now.<br>Please wait for the competition to resume.</p>
+    <p style="color:var(--text3);font-size:0.75rem;margin-top:20px;font-family:var(--font-mono)">Stand by...</p>
+  </div>
+</div>
+<!-- Cheat warning overlay for participants -->
+<div id="cheatWarningOverlay" style="display:none;position:fixed;inset:0;background:rgba(255,20,50,0.15);z-index:99998;pointer-events:none;backdrop-filter:blur(2px);">
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#0a1520;border:2px solid var(--accent3);border-radius:8px;padding:32px 40px;text-align:center;pointer-events:auto;max-width:440px;box-shadow:0 0 60px rgba(255,64,96,0.4);">
+    <div style="font-size:2.5rem;margin-bottom:12px">&#128680;</div>
+    <h2 style="font-family:var(--font-mono);color:var(--accent3);letter-spacing:3px;margin-bottom:12px;font-size:1.1rem">ADMIN NOTIFIED</h2>
+    <p style="color:var(--text2);font-size:0.95rem;line-height:1.6">You were caught cheating!<br>You exited fullscreen mode.</p>
+    <div id="cheatWarningTimer" style="font-family:var(--font-mono);color:var(--accent3);font-size:1.8rem;margin-top:16px;font-weight:700">10</div>
+    <p style="color:var(--text3);font-size:0.75rem;margin-top:8px;font-family:var(--font-mono)">Returning to competition...</p>
+  </div>
+</div>
+
+<div id="qModal" class="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('qModal')">&#10005;</button>
+    <h2 id="qModalTitle" style="font-size:1.3rem;letter-spacing:2px;margin-bottom:20px"></h2>
+    <div id="qModalBody"></div>
+  </div>
+</div>
+
+<footer>
+  &lt;COMPILE OR CRY/&gt; &nbsp;|&nbsp; Built for champions &nbsp;|&nbsp; 2025
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script>
+function switchLoginTab(tab) {
+  document.getElementById('loginPanelUser').style.display = tab === 'user' ? 'block' : 'none';
+  document.getElementById('loginPanelAdmin').style.display = tab === 'admin' ? 'block' : 'none';
+}
+</script>
+</body>
+</html>
+
